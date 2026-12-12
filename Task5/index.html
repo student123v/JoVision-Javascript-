@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 5</title>
+</head>
+<body>
+  <button id="clickBtn">Click me</button>
+
+  <script>
+    function createNumbersArray() {
+      const numbers = [];
+      for (let i = 0; i <= 100; i++) {
+        numbers.push(i);
+      }
+      return numbers;
+    }
+
+    // Checks whether a number is even
+    function isEven(number) {
+      return number % 2 === 0;
+    }
+
+    function sumEvenNumbers(numbers) {
+      let sum = 0;
+      for (let i = 0; i < numbers.length; i++) {
+        if (isEven(numbers[i])) {
+          sum += numbers[i];
+        }
+      }
+      return sum;
+    }
+
+    function handleClick() {
+      try {
+        const numbers = createNumbersArray();
+        console.log("Sum of even numbers:", sumEvenNumbers(numbers));
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    }
+
+    document.getElementById("clickBtn").addEventListener("click", handleClick);
+  </script>
+</body>
+</html>
